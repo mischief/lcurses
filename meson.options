@@ -1,0 +1,4 @@
+option('lua', type : 'combo', choices : ['luajit', 'lua5.3', 'lua5.4'], value : 'lua5.3')
+option('lua-module-directory', type : 'string', value : '', description : 'override lua C module directory')
+option('lua-script-directory', type : 'string', value : '', description : 'override lua script module directory')
+

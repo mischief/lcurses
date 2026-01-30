@@ -42,9 +42,9 @@
 #  define LCURSES_POSIX_COMPLIANT 1
 #endif
 
-#include "lua.h"
-#include "lualib.h"
-#include "lauxlib.h"
+#include <lua.h>
+#include <lualib.h>
+#include <lauxlib.h>
 
 #if LUA_VERSION_NUM < 503
 #  define lua_isinteger lua_isnumber
@@ -317,7 +317,6 @@ optintfield(lua_State *L, int index, const char *k, int def)
 static const char *
 optstringfield(lua_State *L, int index, const char *k, const char *def)
 {
-	const char *r;
 	int got_type;
 	got_type = lua_type(L, -1);
 	lua_pop(L, 1);

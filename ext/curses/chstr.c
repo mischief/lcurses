@@ -104,8 +104,8 @@ Cset_str(lua_State *L)
 {
 	chstr *cs = checkchstr(L, 1);
 	int offset = checkint(L, 2);
-	const char *str = luaL_checkstring(L, 3);
-	int len = lua_strlen(L, 3);
+	size_t len;
+	const char *str = luaL_checklstring(L, 3, &len);
 	int attr = optint(L, 4, A_NORMAL);
 	int rep = optint(L, 5, 1);
 	int i;
@@ -267,7 +267,7 @@ luaopen_curses_chstr(lua_State *L)
 {
 	int t, mt;
 
-	luaL_register(L, "curses.chstr", curses_chstr_fns);
+	luaL_newlib(L, curses_chstr_fns);
 	t = lua_gettop(L);
 
 	lua_createtable(L, 0, 1);		/* u = {} */

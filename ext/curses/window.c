@@ -1579,8 +1579,9 @@ static int
 Wwinsstr(lua_State *L)
 {
 	WINDOW *w = checkwin(L, 1);
-	const char *str = luaL_checkstring(L, 2);
-	return pushokresult(winsnstr(w, str, lua_strlen(L, 2)));
+	size_t len;
+	const char *str = luaL_checklstring(L, 2, &len);
+	return pushokresult(winsnstr(w, str, len));
 }
 
 
@@ -1599,8 +1600,9 @@ Wmvwinsstr(lua_State *L)
 	WINDOW *w = checkwin(L, 1);
 	int y = checkint(L, 2);
 	int x = checkint(L, 3);
-	const char *str = luaL_checkstring(L, 4);
-	return pushokresult(mvwinsnstr(w, y, x, str, lua_strlen(L, 2)));
+	size_t len;
+	const char *str = luaL_checklstring(L, 4, &len);
+	return pushokresult(mvwinsnstr(w, y, x, str, len));
 }
 
 
@@ -1919,7 +1921,7 @@ luaopen_curses_window(lua_State *L)
 {
 	int t, mt;
 
-	luaL_register(L, "curses.window", curses_window_fns);
+	luaL_newlib(L, curses_window_fns);
 	t = lua_gettop(L);
 
 	luaL_newmetatable(L, WINDOWMETA);

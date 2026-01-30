@@ -1552,12 +1552,14 @@ after @{curses.initscr} has returned successfully.
 LUALIB_API int
 luaopen_curses_c(lua_State *L)
 {
-	luaopen_curses_window(L);
-	luaopen_curses_chstr(L);
-
-	luaL_register(L, "curses", curseslib);
+	luaL_newlib(L, curseslib);
 	lua_pushliteral(L, "lcurses for " LUA_VERSION " / " PACKAGE_STRING);
 	lua_setfield(L, -2, "version");
+
+	luaopen_curses_window(L);
+	lua_setfield(L, -2, "window");
+	luaopen_curses_chstr(L);
+	lua_setfield(L, -2, "chstr");
 
 #if HAVE_CURSES
 	lua_pushstring(L, "initscr");

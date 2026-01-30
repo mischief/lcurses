@@ -1,0 +1,6 @@
+#define HAVE_CURSES 1
+#define HAVE_RESIZETERM 1
+#define HAVE_NCURSES_H 1
+#define HAVE_STRLCPY 1
+#define PACKAGE_STRING ""
+

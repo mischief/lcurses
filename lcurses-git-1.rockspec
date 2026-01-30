@@ -7,15 +7,26 @@ description = {
   summary = "Lua bindings for curses",
 }
 source = {
-  url = "git://github.com/lcurses/lcurses.git",
+  url = "https://github.com/mischief/lcurses.git",
 }
 dependencies = {
-  "lua >= 5.1, < 5.4",
+  "lua >= 5.1, < 5.5",
 }
 external_dependencies = nil
 build = {
-  build_command = "LUA='$(LUA)' ./bootstrap && ./configure LUA='$(LUA)' LUA_INCLUDE='-I$(LUA_INCDIR)' --prefix='$(PREFIX)' --libdir='$(LIBDIR)' --datadir='$(LUADIR)' --datarootdir='$(PREFIX)' && make clean all",
-  copy_directories = {},
-  install_command = "make install luadir='$(LUADIR)' luaexecdir='$(LIBDIR)'",
   type = "command",
+  build_command = "CFLAGS='$(CFLAGS)' meson setup --reconfigure --wipe -Dlua=lua$(LUA_VERSION) -Dlua-module-directory=$(LIBDIR) -Dlua-script-directory=$(LUADIR) build && ninja -C build",
+  install_command = "ninja -C build install",
+--[[
+  type = "builtin",
+  modules = {
+    curses = "lib/curses.lua",
+    curses_c = {
+      sources = { "ext/curses.c" },
+      libraries = "ncursesw",
+      incdirs = { ".", "ext", "ext/include" },
+    },
+  },
+--]]
 }
+
